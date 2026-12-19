@@ -1,23 +1,34 @@
 <!doctype html><html lang="fa" dir="rtl" class="roma-booting"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#f6f3ee"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-title" content="ROMA"/><link rel="manifest" href="/roma-test/manifest.webmanifest"/><link rel="icon" type="image/png" sizes="192x192" href="/roma-test/pwa-192.png"/><link rel="apple-touch-icon" href="/roma-test/apple-touch-icon.png"/><link rel="preload" href="/roma-test/fonts/peyda/peyda-regular.woff2" as="font" type="font/woff2" crossorigin/><link rel="preload" href="/roma-test/fonts/peyda/peyda-bold.woff2" as="font" type="font/woff2" crossorigin/><title>ROMA — Department Panel</title><style>
-html.roma-booting,html.roma-booting body{overflow:hidden;background:#12100d}
-#romaBootSplash.roma-boot{position:fixed;inset:0;z-index:30000;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 520px at 50% 18%,rgba(198,161,91,.16),transparent 62%),#12100d;color:#ede6da;font-family:'Peyda',Tahoma,sans-serif;transition:opacity .5s ease,visibility .5s ease}
+html.roma-booting,html.roma-booting body{overflow:hidden;background:#F2EADC}
+html.roma-booting[data-theme="dark"],html.roma-booting[data-theme="dark"] body{background:#1D1C1A}
+#romaBootSplash.roma-boot{position:fixed;inset:0;z-index:30000;display:flex;align-items:center;justify-content:center;background:radial-gradient(700px 420px at 50% 20%,rgba(198,154,80,.16),transparent 64%),#F2EADC;color:#2A241E;font-family:'Peyda',Tahoma,sans-serif;transition:opacity .45s ease,visibility .45s ease}
+html[data-theme="dark"] #romaBootSplash.roma-boot{background:radial-gradient(700px 420px at 50% 20%,rgba(217,189,140,.12),transparent 64%),#1D1C1A;color:#F1E8DA}
 #romaBootSplash.roma-boot.is-done{opacity:0;visibility:hidden;pointer-events:none}
-.roma-boot-inner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px;max-width:min(380px,90vw)}
-.roma-boot-logo{display:block;width:92px;height:92px;object-fit:contain;animation:romaBootBreathe 2.2s ease-in-out infinite;filter:drop-shadow(0 14px 28px rgba(198,161,91,.28))}
-.roma-boot-title{font-size:15px;font-weight:700;color:#e9d3a0;margin-top:18px}
-.roma-boot-pct{font-size:26px;font-weight:800;color:#e9d3a0;margin-top:12px;letter-spacing:1px;font-variant-numeric:tabular-nums}
-.roma-boot-bar{width:200px;height:4px;border-radius:99px;background:rgba(198,161,91,.18);overflow:hidden;margin-top:12px}
-.roma-boot-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#9a7a40,#e9d3a0);transition:width .55s cubic-bezier(.3,.8,.3,1);animation:romaBootIdle 2.6s ease-out forwards}
-.roma-boot-steps{position:relative;height:22px;width:250px;margin-top:16px}
-.roma-boot-steps span{position:absolute;inset:0;opacity:0;font-size:12px;color:#8d8578;transition:opacity .3s ease}
+.roma-boot-inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 30px 26px;width:min(320px,88vw);border-radius:30px;border:1px solid rgba(198,154,80,.32);background:#FFFDF8;box-shadow:0 28px 70px rgba(42,36,30,.16),inset 0 1px 0 rgba(255,255,255,.6)}
+html[data-theme="dark"] .roma-boot-inner{background:#2A2622;border-color:rgba(217,189,140,.24);box-shadow:0 28px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+.roma-boot-inner::before{content:"";position:absolute;inset:0 0 auto 0;height:120px;border-radius:30px 30px 0 0;background:radial-gradient(220px 110px at 50% 0,rgba(198,154,80,.2),transparent 72%);pointer-events:none}
+.roma-boot-mark{position:relative;width:82px;height:82px;border-radius:24px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold,#C69A50) 12%,transparent);border:1px solid rgba(198,154,80,.34);box-shadow:0 10px 22px rgba(198,154,80,.16);z-index:1}
+.roma-boot-mark::after{content:"";position:absolute;inset:-7px;border-radius:32px;border:2px solid transparent;border-top-color:#C69A50;border-inline-start-color:rgba(198,154,80,.4);animation:romaBootSpin 1s linear infinite}
+.roma-boot-logo{display:block;width:52px;height:52px;object-fit:contain;animation:romaBootBreathe 1.6s ease-in-out infinite}
+.roma-boot-title{font-size:12px;font-weight:900;letter-spacing:3px;color:#8A6A2F;margin-top:18px;position:relative;z-index:1}
+html[data-theme="dark"] .roma-boot-title{color:#E6C995}
+.roma-boot-sub{font-size:13.5px;font-weight:700;color:#2A241E;margin-top:6px;position:relative;z-index:1}
+html[data-theme="dark"] .roma-boot-sub{color:#F1E8DA}
+.roma-boot-track{width:100%;height:5px;border-radius:99px;background:rgba(198,154,80,.16);overflow:hidden;margin-top:16px;position:relative;z-index:1}
+.roma-boot-track i{display:block;width:44%;height:100%;border-radius:99px;background:linear-gradient(90deg,transparent,#C69A50,#E9D3A0,#C69A50,transparent);animation:romaBootSlide 1.4s ease-in-out infinite}
+.roma-boot-steps{position:relative;height:20px;width:100%;margin-top:12px;z-index:1}
+.roma-boot-steps span{position:absolute;inset:0;opacity:0;font-size:11.5px;color:#7A6F62;transition:opacity .3s ease}
+html[data-theme="dark"] .roma-boot-steps span{color:#A79C8A}
 .roma-boot-steps span.on{opacity:1}
-.roma-boot-foot{margin-top:26px;font-size:11px;color:#6f675c;display:flex;align-items:center;gap:7px}
-.roma-boot-foot i{width:6px;height:6px;border-radius:50%;background:#c6a15b;box-shadow:0 0 10px rgba(198,161,91,.9)}
-@keyframes romaBootBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@keyframes romaBootIdle{from{width:0}to{width:30%}}
-@media(prefers-reduced-motion:reduce){.roma-boot-logo,.roma-boot-bar i{animation:none}.roma-boot-bar i{width:30%}}
-</style>  <script type="module" crossorigin src="/roma-test/assets/index-BTKwDbxk.js"></script>
-  <link rel="stylesheet" crossorigin href="/roma-test/assets/index-WPQI19Ay.css">
+.roma-boot-foot{margin-top:12px;font-size:10.5px;color:#8B8072;display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+html[data-theme="dark"] .roma-boot-foot{color:#8D8578}
+.roma-boot-foot i{width:6px;height:6px;border-radius:50%;background:#C69A50;box-shadow:0 0 10px rgba(198,154,80,.8)}
+@keyframes romaBootSpin{to{transform:rotate(360deg)}}
+@keyframes romaBootBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes romaBootSlide{0%{transform:translateX(120%)}100%{transform:translateX(-260%)}}
+@media(prefers-reduced-motion:reduce){.roma-boot-logo,.roma-boot-mark::after,.roma-boot-track i{animation:none}.roma-boot-track i{width:100%;opacity:.6}}
+</style><script>try{var t=localStorage.getItem('roma-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>  <script type="module" crossorigin src="/roma-test/assets/index-D1q3hy0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/roma-test/assets/index-B_oNCC4i.css">
 </head><body><div id="app"></div>
-<div id="romaBootSplash" class="roma-boot" role="status" aria-live="polite" aria-label="در حال ورود به پنل روما"><div class="roma-boot-inner"><img class="roma-boot-logo" src="/roma-test/logo.png" width="92" height="92" alt="لوگوی روما"><div class="roma-boot-title">در حال ورود به پنل روما</div><div class="roma-boot-pct" id="romaBootPct">۰٪</div><div class="roma-boot-bar"><i id="romaBootBar"></i></div><div class="roma-boot-steps" id="romaBootSteps"><span class="on">در حال احراز هویت کاربر…</span><span>در حال دریافت دسترسی‌ها…</span><span>در حال بارگذاری داشبورد…</span><span>در حال همگام‌سازی اطلاعات…</span></div><div class="roma-boot-foot"><i></i>پنل کارکنان روما</div></div></div>
+<div id="romaBootSplash" class="roma-boot" role="status" aria-live="polite" aria-label="در حال ورود به پنل روما"><div class="roma-boot-inner"><div class="roma-boot-mark"><img class="roma-boot-logo" src="/roma-test/logo.png" width="52" height="52" alt="لوگوی روما"></div><div class="roma-boot-title">ROMA</div><div class="roma-boot-sub">در حال ورود به پنل روما</div><div class="roma-boot-track"><i id="romaBootBar"></i></div><div class="roma-boot-steps" id="romaBootSteps"><span class="on">در حال احراز هویت کاربر…</span><span>در حال دریافت دسترسی‌ها…</span><span>در حال بارگذاری داشبورد…</span><span>در حال همگام‌سازی اطلاعات…</span></div><div class="roma-boot-foot"><i></i>پنل کارکنان روما</div></div></div>
 <script>setTimeout(function(){var s=document.getElementById('romaBootSplash');if(s&&!s.classList.contains('is-done')){s.classList.add('is-done');document.documentElement.classList.remove('roma-booting');setTimeout(function(){s.remove()},600)}},15000);</script></body></html>
