@@ -1,0 +1,31 @@
+{
+  "name": "ROMA — Department Panel",
+  "short_name": "ROMA",
+  "start_url": "/roma-test/",
+  "scope": "/roma-test/",
+  "display": "standalone",
+  "background_color": "#fff5e1",
+  "theme_color": "#fff5e1",
+  "icons": [
+    {
+      "src": "/roma-test/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/roma-test/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "/roma-test/",
+  "lang": "fa",
+  "dir": "rtl",
+  "orientation": "portrait",
+  "categories": [
+    "business",
+    "productivity"
+  ]
+}
